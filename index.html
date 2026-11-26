@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow" data-podglad>
+<title>Tramwaje Gdańskie - fotogaleria komunikacji miejskiej i kolei</title>
+<meta name="description" content="Tramwaje Gdańskie: ponad 5 tys. zdjęć gdańskich tramwajów, autobusów i kolei z opisami. Tabor GAiT od Konstali po Pesy, Trójmiasto i komunikacja w Europie. Serwis prowadzony od 2003 roku.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/manrope-rdzen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/6495-1000.webp" media="(max-width:899px)">
+<link rel="preload" as="image" imagesrcset="img/6495-1000.webp 1000w, img/6495-1500.webp 1500w" imagesizes="34vw" media="(min-width:900px)">
+<style>
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B2,U+00B7,U+00BB,U+00D3,U+00D7,U+00F3,U+2013-2014,U+2018-2019,U+201C-201E,U+2022,U+2026,U+20AC}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+:root{--czer:#F21E10;--czer2:#D3160A;--graf:#202020;--txt:#1C1D1F;--szary:#5B5F66;--tlo2:#F1F2F4;--linia:#DCDFE4;--ciem:#17191C;--w:1400px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:16px/1.65 "Manrope",system-ui,sans-serif;color:var(--txt);background:#fff;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.12;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,44px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+.romb{display:inline-block;width:.62em;height:.9em;background:linear-gradient(180deg,#FA1E07,#EB1E19);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);flex:none}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;background:var(--czer);color:#fff;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background .2s}
+.btn:hover{background:var(--czer2)}
+.btn .romb{background:#fff;width:9px;height:13px}
+.btn-j{background:#fff;color:var(--graf)}
+.btn-j:hover{background:#ECEDEF}
+.btn-j .romb{background:var(--czer)}
+.tab{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 6px;background:var(--czer);color:#fff;font-weight:800;font-size:14px;line-height:1;letter-spacing:0}
+
+/* nagłówek */
+.nag{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--linia)}
+.nag .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px;max-width:none;padding:0 clamp(20px,3.2vw,64px)}
+.logo{display:flex;align-items:center;text-decoration:none;flex:none}
+.logo{gap:11px;color:var(--graf)}.logo .lr{width:27px;height:40px;background:linear-gradient(180deg,#FA1E07,#EB1E19);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.logo .lt{font-weight:700;font-size:17.5px;line-height:1.02;letter-spacing:-.02em}
+.menu{display:flex;align-items:center;gap:30px}
+.menu a{position:relative;text-decoration:none;font-weight:600;font-size:15px;color:var(--graf);padding:6px 0}
+.menu a::after{content:"";position:absolute;left:50%;bottom:-8px;width:9px;height:13px;margin-left:-4.5px;background:var(--czer);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:scale(0);transition:transform .2s}
+.menu a:hover::after,.menu a.on::after{transform:scale(1)}
+.menu .zal{border:1.5px solid var(--graf);padding:8px 16px}
+.menu .zal::after{display:none}
+.menu .zal:hover{background:var(--graf);color:#fff}
+.burger{display:none;width:46px;height:46px;border:0;background:none;cursor:pointer;padding:11px;margin-right:-11px}
+.burger span{display:block;height:2px;background:var(--graf);margin:5px 0;transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* pierwszy ekran: trzy człony jak w tramwaju przegubowym */
+.hero{position:relative;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:6px;background:#fff;height:min(calc(100svh - 69px),880px);min-height:560px}
+.czl{position:relative;overflow:hidden;margin:0;background:#2a2c30}
+.czl img{width:100%;height:100%;object-fit:cover}
+.czl figcaption{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:var(--graf);font-size:13px;font-weight:600;padding:5px 10px 5px 5px}
+.czl:first-child::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,17,0) 22%,rgba(14,15,17,.55) 48%,rgba(14,15,17,.85) 100%);z-index:1}
+.hero-t{position:absolute;left:0;bottom:0;z-index:2;width:42.8vw;padding:0 36px clamp(36px,4.5vw,64px) clamp(20px,3.2vw,64px);color:#fff}
+.hero-t .gdzie{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin-bottom:16px;color:rgba(255,255,255,.92)}
+.hero h1{font-size:clamp(32px,3.2vw,58px);margin-bottom:18px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero-t p{font-size:clamp(16px,1.3vw,19px);max-width:560px;margin-bottom:28px;color:rgba(255,255,255,.94)}
+.hero-t .akcje{display:flex;gap:12px;flex-wrap:wrap}
+.czl:first-child figcaption{display:none}
+
+/* sekcje */
+section{padding:clamp(64px,8vw,112px) 0}
+.szare{background:var(--tlo2)}
+.glowka{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.glowka p{color:var(--szary);max-width:560px;margin:12px 0 0}
+.strzalki{display:flex;gap:8px}
+.strzalki button{width:50px;height:50px;border:1.5px solid var(--graf);background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.strzalki button:hover{background:var(--graf)}
+.strzalki button:hover svg{stroke:#fff}
+.strzalki svg{width:20px;height:20px;fill:none;stroke:var(--graf);stroke-width:2}
+
+/* nowe zdjęcia */
+.szukaj{display:flex;align-items:center;gap:12px;max-width:520px;border-bottom:2px solid var(--graf);margin-bottom:28px}
+.szukaj label{font-weight:700;font-size:15px;white-space:nowrap}
+.szukaj input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;padding:12px 0;outline:none;color:var(--txt)}
+.tor{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;cursor:grab;-webkit-overflow-scrolling:touch}
+.tor::-webkit-scrollbar{display:none}
+.tor.ciag{cursor:grabbing;scroll-snap-type:none}
+.tor.ciag a{pointer-events:none}
+.fot{flex:0 0 clamp(270px,27vw,380px);scroll-snap-align:start;text-decoration:none;color:inherit}
+.fot .ram{position:relative;aspect-ratio:3/2;overflow:hidden;background:#dfe1e5}
+.fot img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.fot:hover img{transform:scale(1.04)}
+.fot h3{margin:14px 0 4px}
+.fot .opis{color:var(--szary);font-size:14.5px;line-height:1.5;margin:0}
+.fot .kat{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:700;color:var(--graf)}
+.fot .kat .romb{width:8px;height:12px}
+.brak{color:var(--szary);padding:30px 0}
+
+/* działy */
+.dzialy{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+.dzial{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;color:#fff;text-decoration:none;overflow:hidden;background:#2a2c30}
+.dzial img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.dzial:hover img{transform:scale(1.04)}
+.dzial::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,17,0) 35%,rgba(14,15,17,.85));z-index:1}
+.dzial>div{position:relative;z-index:2;padding:26px}
+.dzial h3{font-size:clamp(22px,2vw,28px);margin-bottom:6px}
+.dzial .ile{font-weight:600;color:rgba(255,255,255,.85);font-size:15px;margin-bottom:14px}
+.dzial ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px}
+.dzial li{display:flex;align-items:center;gap:7px}
+.dzial li .romb{width:7px;height:10px}
+
+/* tabor - ciemna sekcja */
+.tabor{background:var(--ciem);color:#fff;position:relative}
+.siec{position:absolute;left:0;right:0;top:34px;height:26px;pointer-events:none}
+.siec svg{width:100%;height:100%}
+.tabor .glowka p{color:#B5B9C0}
+.tabor .strzalki button{background:transparent;border-color:#fff}
+.tabor .strzalki svg{stroke:#fff}
+.tabor .strzalki button:hover{background:#fff}
+.tabor .strzalki button:hover svg{stroke:var(--graf)}
+.typ{flex:0 0 clamp(280px,30vw,420px);scroll-snap-align:start}
+.typ .ram{aspect-ratio:3/2;overflow:hidden;background:#2a2c30}
+.typ img{width:100%;height:100%;object-fit:cover}
+.typ .gl{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:16px 0 6px}
+.typ .gl span{color:#9DA2AA;font-size:14px;font-weight:600;white-space:nowrap}
+.typ p{color:#C4C8CE;font-size:14.5px;line-height:1.55;margin:0}
+.typ .lin{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:#9DA2AA;font-weight:600}
+.reszta{margin-top:36px;padding-top:22px;border-top:1px solid #33363B;color:#B5B9C0;font-size:15px}
+.reszta b{color:#fff}
+
+/* zdjęcie z opowieścią */
+.opow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.opow figure{margin:0;position:relative}
+.opow figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.opow figcaption{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--szary);font-weight:600}
+.opow blockquote{margin:22px 0 22px;padding:0;font-size:clamp(17px,1.35vw,20px);line-height:1.6;color:var(--txt)}
+.opow .podpis{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.opow .podpis .romb{width:9px;height:13px}
+.opow .nota{color:var(--szary);margin-top:22px;font-size:15px}
+
+/* społeczność */
+.spol{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.spol ol{list-style:none;margin:22px 0 30px;padding:0;counter-reset:k}
+.spol ol li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--linia)}
+.spol ol li:last-child{border-bottom:1px solid var(--linia)}
+.spol ol .romb{margin-top:6px;width:10px;height:14px}
+.shout{background:#fff;border:1px solid var(--linia)}
+.shout h3{padding:18px 22px;border-bottom:1px solid var(--linia);display:flex;align-items:center;justify-content:space-between}
+.shout h3 span{font-size:13px;color:var(--szary);font-weight:600}
+.wpis{padding:16px 22px;border-bottom:1px solid var(--linia);font-size:15px;line-height:1.55}
+.wpis:last-child{border-bottom:0}
+.wpis b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:4px}
+.wpis b time{color:var(--szary);font-weight:600}
+
+/* o serwisie + kontakt */
+.onas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px)}
+.onas .zasl{color:var(--szary);font-size:15px;margin-top:22px;padding-top:18px;border-top:1px solid var(--linia)}
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.form input,.form textarea{font:inherit;font-size:16px;border:1.5px solid #C9CDD3;background:#fff;padding:12px 14px;border-radius:0;color:var(--txt)}
+.form input:focus,.form textarea:focus{outline:2px solid var(--czer);outline-offset:0;border-color:var(--czer)}
+.form textarea{min-height:130px;resize:vertical}
+.form .btn{justify-self:start}
+#finfo{font-size:14px;color:var(--szary);min-height:1.4em;margin:0}
+
+/* stopka */
+.stopka{background:#fff;border-top:1px solid var(--linia);padding:52px 0 26px;font-size:14.5px;color:#41454B}
+.stopka .g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+.stopka b{display:block;color:var(--graf);margin-bottom:10px;font-size:15px}
+.stopka .g a{display:block;text-decoration:none;padding:3px 0}
+.stopka .g a:hover{color:var(--czer)}
+.stopka .g a.logo{display:flex;margin-bottom:14px;padding:0}.logo .lr{display:block}
+.stopka .d{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--linia);margin-top:34px;padding-top:18px;font-size:13px}
+.wylinka-badge{display:inline-flex;align-items:center;gap:.4em;color:inherit;text-decoration:none;font-size:.875em;line-height:1;opacity:.85}
+.wylinka-badge:hover,.wylinka-badge:focus-visible{opacity:1}
+.wylinka-badge:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.wylinka-badge svg{width:18px;height:18px;flex:none;overflow:visible}
+.wylinka-badge b{font-weight:600}
+.wylinka-badge .wy-old{opacity:.45;transform-origin:40px 30px;transition:transform .32s cubic-bezier(.3,.7,.4,1),opacity .32s ease-out}
+.wylinka-badge .wy-pod{opacity:0;transition:opacity .2s ease-out .08s}
+.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:translate(9px,7px) rotate(9deg);opacity:0}
+.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:1}
+@media (prefers-reduced-motion:reduce){.wylinka-badge .wy-old,.wylinka-badge .wy-pod{transition:none}.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:none;opacity:.45}.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:0}}
+
+@media (max-width:1100px){
+.menu{gap:20px}
+.dzialy{grid-template-columns:1fr 1fr}
+.dzial:first-child{grid-column:1/-1}
+}
+@media (max-width:899px){
+html{scroll-padding-top:64px}
+.nag .wrap{height:62px}
+.logo .lr{width:23px;height:34px}.logo .lt{font-size:15.5px}
+.burger{display:block}
+.menu{position:fixed;left:0;right:0;top:63px;bottom:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:12px 20px 30px;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto}
+.menu.otw{transform:none}
+.menu a{font-size:20px;font-weight:700;padding:16px 0;border-bottom:1px solid var(--linia);display:flex;align-items:center;justify-content:space-between}
+.menu a::after{position:static;margin:0;transform:none;opacity:.0}
+.menu a.on::after{opacity:1}
+.menu .zal{margin-top:20px;justify-content:center;border:1.5px solid var(--graf)}
+.hero{grid-template-columns:1fr;height:auto;min-height:calc(100svh - 63px)}
+.czl:not(:first-child){display:none}
+.czl:first-child{position:absolute;inset:0}
+.czl:first-child img{object-position:42% 50%}
+.hero-t{position:relative;width:auto;padding:110px 20px 32px;margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 63px)}
+.hero h1{font-size:clamp(31px,8.4vw,40px);margin-bottom:14px}
+.hero-t p{margin-bottom:24px}
+.hero-t .akcje .btn{flex:1 1 auto;justify-content:center}
+.opow,.spol,.onas{grid-template-columns:1fr}
+.stopka .g{grid-template-columns:1fr 1fr}
+.stopka .g>div:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+.dzialy{grid-template-columns:1fr}
+.dzial{min-height:340px}
+.strzalki{display:none}
+.fot{flex-basis:82vw}
+.typ{flex-basis:84vw}
+.hero-t .gdzie{font-size:14px;margin-bottom:12px}
+}
+@media (max-height:700px) and (max-width:899px){
+.hero-t{padding-top:90px;padding-bottom:22px}
+.hero h1{font-size:clamp(28px,7.8vw,36px);margin-bottom:10px}
+.hero-t p{font-size:15.5px;line-height:1.55;margin-bottom:24px}
+.btn{min-height:48px}
+}
+</style>
+</head>
+<body>
+<header class="nag">
+<div class="wrap">
+<a class="logo" href="#" aria-label="Tramwaje Gdańskie - strona główna"><span class="lr"></span><span class="lt">tramwaje<br>gdańskie</span></a>
+<nav class="menu" id="nav" aria-label="Menu główne">
+<a href="#nowe">Nowe zdjęcia</a>
+<a href="#dzialy">Działy</a>
+<a href="#tabor">Tabor Gdańska</a>
+<a href="#autorzy">Dla autorów</a>
+<a href="#serwis">O serwisie</a>
+<a class="zal" href="#autorzy">Zaloguj się</a>
+</nav>
+<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div>
+</header>
+
+<main>
+<section class="hero" aria-label="Tramwaje Gdańskie" style="padding:0">
+<figure class="czl"><img src="img/6495-1000.webp" srcset="img/6495-1000.webp 1000w, img/6495-1500.webp 1500w" sizes="(max-width:899px) 100vw, 40vw" width="1500" height="1000" alt="Duewag N8CNF #1133 na al. Havla w Gdańsku, zjazd do zajezdni Nowy Port" fetchpriority="high"><figcaption><span class="tab">3</span>N8CNF #1133, al. Havla</figcaption></figure>
+<figure class="czl"><img src="img/6599-1000.webp" srcset="img/6599-1000.webp 1000w, img/6599-1500.webp 1500w" sizes="34vw" width="1500" height="1000" alt="Bombardier NGT6 #1007 na al. Wojska Polskiego w Gdańsku"><figcaption><span class="tab">9</span>NGT6 #1007, al. Wojska Polskiego</figcaption></figure>
+<figure class="czl"><img src="img/6697-1000.webp" srcset="img/6697-1000.webp 1000w, img/6697-1500.webp 1500w" sizes="34vw" width="1500" height="1000" alt="Zabytkowy Konstal N #11 na al. Rzeczypospolitej, linia 60"><figcaption><span class="tab">60</span>N #11, al. Rzeczypospolitej</figcaption></figure>
+<div class="hero-t">
+<div class="gdzie"><span class="romb"></span>Gdańsk, Trójmiasto i dalej, od 2003 roku</div>
+<h1>Tramwaje Gdańskie - fotogaleria komunikacji miejskiej i kolei</h1>
+<p>Ponad 5 tysięcy zdjęć gdańskich tramwajów, autobusów i pociągów. Każde z miejscem, datą i historią wozu, opisane przez ludzi, którzy znają tę sieć od podszewki.</p>
+<div class="akcje"><a class="btn" href="#nowe"><span class="romb"></span>Zobacz nowe zdjęcia</a><a class="btn btn-j" href="#dzialy">Przeglądaj działy</a></div>
+</div>
+</section>
+
+<section id="nowe">
+<div class="wrap">
+<div class="glowka">
+<div><h2>Nowe zdjęcia</h2><p>Ostatnio dodane do galerii: od Konina i Pątnowa po Genewę, Lozannę i Niceę.</p></div>
+<div class="strzalki"><button type="button" data-tor="t1" data-k="-1" aria-label="Poprzednie"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-tor="t1" data-k="1" aria-label="Następne"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+<div class="szukaj"><label for="q">Szukaj</label><input id="q" type="search" placeholder="numer wozu, typ, miasto, np. 1007, Tramlink, Konin" autocomplete="off"></div>
+<div class="tor" id="t1">
+<a class="fot" href="#nowe" data-s="tatra t3r.p 8362 praga újezd ujezd czechy linia 15"><div class="ram"><img src="img/6736-600.webp" srcset="img/6736-600.webp 600w, img/6736-1000.webp 1000w" sizes="(max-width:560px) 82vw, 380px" width="600" height="400" loading="lazy" alt="Tatra T3R.P #8362 w Pradze"></div><h3>Tatra T3R.P #8362</h3><p class="opis">Praga, ul. Újezd, 28.07.2023. Praga romantycznie.</p><div class="kat"><span class="romb"></span>Dopravní podnik hl. m. Prahy</div></a>
+<a class="fot" href="#nowe" data-s="el2-25 el2 konin estakada wschód pątnów ze pak kwb"><div class="ram"><img src="img/6728-600.webp" srcset="img/6728-600.webp 600w, img/6728-1000.webp 1000w" sizes="(max-width:560px) 82vw, 380px" width="600" height="400" loading="lazy" alt="Lokomotywa El2-25 przy elektrowni Pątnów"></div><h3>El2-25</h3><p class="opis">Konin, stacja Estakada Wschód, 18.04.2026. Bez dymu z kominów, bo energii z OZE było tego dnia dosyć.</p><div class="kat"><span class="romb"></span>Kolej</div></a>
+<a class="fot" href="#nowe" data-s="stadler tramlink 1824 genewa annemasse linia 17 tpg szwajcaria francja"><div class="ram"><img src="img/6733-600.webp" srcset="img/6733-600.webp 600w, img/6733-1000.webp 1000w" sizes="(max-width:560px) 82vw, 380px" width="600" height="400" loading="lazy" alt="Stadler Tramlink #1824 na linii 17 Genewa - Annemasse"></div><h3>Stadler Tramlink #1824</h3><p class="opis">Linia 17 z Genewy do Annemasse, międzynarodowy tramwaj ze Szwajcarii do Francji.</p><div class="kat"><span class="romb"></span>Transports publics genevois</div></a>
+<a class="fot" href="#nowe" data-s="cukrownia el2 konin kwb kolej górnicza posterunek"><div class="ram"><img src="img/6731-600.webp" srcset="img/6731-600.webp 600w, img/6731-1000.webp 1000w" sizes="(max-width:560px) 82vw, 380px" width="600" height="400" loading="lazy" alt="Posterunek odgałęźny Cukrownia na kolei kopalni Konin, widok z góry"></div><h3>Cukrownia</h3><p class="opis">Posterunek odgałęźny na kolei kopalni Konin, ujęcie z powietrza.</p><div class="kat"><span class="romb"></span>Kolej</div></a>
+<a class="fot" href="#nowe" data-s="bombardier cityrunner 872 genewa rue de la servette alpy tpg"><div class="ram"><img src="img/6727-600.webp" srcset="img/6727-600.webp 600w, img/6727-1000.webp 1000w" sizes="(max-width:560px) 82vw, 380px" width="600" height="400" loading="lazy" alt="Bombardier Cityrunner #872 w Genewie z Alpami w tle"></div><h3>Bombardier Cityrunner #872</h3><p class="opis">Genewa, Rue de la Servette, 07.06.2026. Z Alpami w tle, widoczność rzędu 70 km.</p><div class="kat"><span class="romb"></span>Transports publics genevois</div></a>
+<a class="fot" href="#nowe" data-s="hudajužna hudajuzna słowenia podbrdo grahovo 664 bohinjska"><div class="ram"><img src="img/6730-600.webp" srcset="img/6730-600.webp 600w, img/6730-1000.webp 1000w" sizes="(max-width:560px) 82vw, 380px" width="600" height="400" loading="lazy" alt="Lokomotywa serii 664 w Hudajužnej w Słowenii"></div><h3>Hudajužna</h3><p class="opis">Słowenia, szlak Podbrdo - Grahovo. Seria 664 na licencji EMD z La Grange.</p><div class="kat"><span class="romb"></span>Kolej</div></a>
+<a class="fot" href="#nowe" data-s="chemin de fer du montenvers mer de glace chamonix francja kolej zębata"><div class="ram"><img src="img/6729-600.webp" srcset="img/6729-600.webp 600w, img/6729-1000.webp 1000w" sizes="(max-width:560px) 82vw, 380px" width="600" height="400" loading="lazy" alt="Pociąg Chemin de fer du Montenvers nad doliną lodowca"></div><h3>Chemin de fer du Montenvers</h3><p class="opis">Kolej z 1909 roku do lodowca Mer de Glace. Lodowiec trzeba dziś pokazać palcem.</p><div class="kat"><span class="romb"></span>Kolej</div></a>
+<a class="fot" href="#nowe" data-s="autosan h9-21 cmg 4e28 pakość mogilno kpts impreza"><div class="ram"><img src="img/6725-600.webp" srcset="img/6725-600.webp 600w, img/6725-1000.webp 1000w" sizes="(max-width:560px) 82vw, 380px" width="600" height="400" loading="lazy" alt="Autosan H9-21 na drodze z Pakości do Mogilna"></div><h3>Autosan H9-21</h3><p class="opis">Pakość, droga na Mogilno, 04.05.2024. Wycofany w listopadzie 2025 roku.</p><div class="kat"><span class="romb"></span>Kujawsko-Pomorski Transport Samochodowy</div></a>
+<a class="fot" href="#nowe" data-s="stadler tramlink 1834 meyrin cern genewa tpg"><div class="ram"><img src="img/6724-600.webp" srcset="img/6724-600.webp 600w, img/6724-1000.webp 1000w" sizes="(max-width:560px) 82vw, 380px" width="600" height="400" loading="lazy" alt="Stadler Tramlink #1834 przy CERN w Meyrin"></div><h3>Stadler Tramlink #1834</h3><p class="opis">Meyrin, CERN. Tramwajem pod samą naukową mekkę.</p><div class="kat"><span class="romb"></span>Transports publics genevois</div></a>
+<a class="fot" href="#nowe" data-s="citadis 402 03 nicea nice garibaldi st2n francja"><div class="ram"><img src="img/6721-600.webp" srcset="img/6721-600.webp 600w, img/6721-1000.webp 1000w" sizes="(max-width:560px) 82vw, 380px" width="600" height="400" loading="lazy" alt="Citadis 402 #03 na placu Garibaldiego w Nicei"></div><h3>Citadis 402 #03</h3><p class="opis">Nicea, pl. Garibaldi, 20.06.2026. Po 19 latach nadal w nienagannym stanie.</p><div class="kat"><span class="romb"></span>ST2N Nice</div></a>
+</div>
+<p class="brak" id="brak" hidden>Brak zdjęć dla tego hasła wśród najnowszych. Na docelowej stronie wyszukiwarka przeszuka całą galerię.</p>
+</div>
+</section>
+
+<section id="dzialy" class="szare">
+<div class="wrap">
+<div class="glowka"><div><h2>Działy galerii</h2><p>278 kategorii, od pojedynczych typów wozów po imprezy i przejazdy specjalne.</p></div></div>
+<div class="dzialy">
+<a class="dzial" href="#tabor"><img src="img/6479-1000.webp" srcset="img/6479-600.webp 600w, img/6479-1000.webp 1000w, img/6479-1500.webp 1500w" sizes="(max-width:560px) 100vw, (max-width:1100px) 100vw, 40vw" width="1000" height="667" loading="lazy" alt="Bombardier NGT6 #1005 na ul. Bulońskiej w Gdańsku"><div><h3>Komunikacja miejska</h3><div class="ile">4081 zdjęć</div><ul><li><span class="romb"></span>Gdańskie Autobusy i Tramwaje</li><li><span class="romb"></span>BP Tour</li><li><span class="romb"></span>PKS Gdańsk</li><li><span class="romb"></span>miasta w Polsce i Europie</li></ul></div></a>
+<a class="dzial" href="#nowe"><img src="img/6726-1000.webp" srcset="img/6726-600.webp 600w, img/6726-1000.webp 1000w" sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 30vw" width="1000" height="667" loading="lazy" alt="Lokomotywa El2-12 na bocznicy Janów Rozdzielcza w Koninie"><div><h3>Kolej</h3><div class="ile">910 zdjęć</div><ul><li><span class="romb"></span>PKP SKM w Trójmieście</li><li><span class="romb"></span>Żuławska Kolej Dojazdowa</li><li><span class="romb"></span>Kolej Drezynowa</li></ul></div></a>
+<a class="dzial" href="#autorzy"><img src="img/3750-600.webp" width="600" height="400" loading="lazy" alt="PESA 120NaG Swing dla Gdańska w trakcie produkcji w Bydgoszczy"><div><h3>Pozostałe</h3><div class="ile">369 zdjęć</div><ul><li><span class="romb"></span>Aktualności</li><li><span class="romb"></span>Modelarstwo</li><li><span class="romb"></span>Kategoria niepubliczna</li></ul></div></a>
+</div>
+</div>
+</section>
+
+<section id="tabor" class="tabor">
+<div class="siec" aria-hidden="true"><svg viewBox="0 0 1600 26" preserveAspectRatio="none"><path d="M0 4 Q400 22 800 4 Q1200 22 1600 4" fill="none" stroke="#3A3D43" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M0 22 H1600" fill="none" stroke="#3A3D43" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="wrap">
+<div class="glowka">
+<div><h2>Tabor Gdańska w kadrze</h2><p>Każdy typ tramwaju GAiT ma w galerii własny dział, od pierwszych Konstali po najnowsze Pesy, z imprezami, przejazdami i rozładunkami nowych wozów.</p></div>
+<div class="strzalki"><button type="button" data-tor="t2" data-k="-1" aria-label="Poprzednie"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-tor="t2" data-k="1" aria-label="Następne"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+<div class="tor" id="t2">
+<div class="typ"><div class="ram"><img src="img/6485-600.webp" srcset="img/6485-600.webp 600w, img/6485-1000.webp 1000w" sizes="(max-width:560px) 84vw, 420px" width="600" height="400" loading="lazy" alt="Duewag N8CNF #1132 na ul. Kartuskiej"></div><div class="gl"><h3>Duewag N8C</h3><span>369 zdjęć</span></div><p>Z oryginalną elektryką BBC zostało już tylko 18 wozów, a z pantografami nożycowymi 12.</p><div class="lin"><span class="tab">10</span>N8CNF #1132, ul. Kartuska</div></div>
+<div class="typ"><div class="ram"><img src="img/6599-600.webp" srcset="img/6599-600.webp 600w, img/6599-1000.webp 1000w" sizes="(max-width:560px) 84vw, 420px" width="600" height="400" loading="lazy" alt="Bombardier NGT6 #1007 po modernizacji"></div><div class="gl"><h3>Bombardier NGT6</h3><span>87 zdjęć</span></div><p>1007 po modernizacji, w prostym schemacie ZTM. Remont i testy trwały długo, ale jeździ prawie bezawaryjnie.</p><div class="lin"><span class="tab">9</span>NGT6 #1007, al. Wojska Polskiego</div></div>
+<div class="typ"><div class="ram"><img src="img/6463-600.webp" srcset="img/6463-600.webp 600w, img/6463-1000.webp 1000w" sizes="(max-width:560px) 84vw, 420px" width="600" height="400" loading="lazy" alt="PESA 120NaG #1016 w zielonym tunelu w Oliwie"></div><div class="gl"><h3>PESA 120NaG</h3><span>142 zdjęcia</span></div><p>Podwórkowy odcinek w Oliwie wiosną zamienia się niemal w zielony tunel.</p><div class="lin"><span class="tab">6</span>120NaG #1016, Obrońców Westerplatte</div></div>
+<div class="typ"><div class="ram"><img src="img/6603-600.webp" srcset="img/6603-600.webp 600w, img/6603-1000.webp 1000w" sizes="(max-width:560px) 84vw, 420px" width="600" height="400" loading="lazy" alt="PESA 128NG #1082 w przejeździe technicznym"></div><div class="gl"><h3>PESA 128NG</h3><span>27 zdjęć</span></div><p>Ciekawostka niszowa: rozkładowy przejazd techniczny, formalnie kurs linii 7, bez pasażerów i bez oznaczeń.</p><div class="lin"><span class="tab">7</span>128NG #1082</div></div>
+<div class="typ"><div class="ram"><img src="img/6607-600.webp" srcset="img/6607-600.webp 600w, img/6607-1000.webp 1000w" sizes="(max-width:560px) 84vw, 420px" width="600" height="400" loading="lazy" alt="Konstal 102Na #1105 na zabytkowej linii 60"></div><div class="gl"><h3>Konstal 102Na</h3><span>73 zdjęcia</span></div><p>Zabytki po raz pierwszy z własną linią w sieci ZTM.</p><div class="lin"><span class="tab">60</span>102Na #1105</div></div>
+<div class="typ"><div class="ram"><img src="img/6715-600.webp" srcset="img/6715-600.webp 600w, img/6715-1000.webp 1000w" sizes="(max-width:560px) 84vw, 420px" width="600" height="400" loading="lazy" alt="Konstal 4N #9007 w nocnej akcji zima 2026 na Węźle Kliniczna"></div><div class="gl"><h3>Konstal N</h3><span>52 zdjęcia</span></div><p>Akcja zima 2026. N-ka miała być tramwajem niezniszczalnym, no i jest.</p><div class="lin"><span class="romb"></span>4N #9007, Węzeł Kliniczna</div></div>
+</div>
+<div class="reszta">W galerii także: <b>Konstal 105Nx</b> (794), <b>Alstom NGd99</b> (76), <b>Konstal 114Na</b> (45), <b>DWF Bergmann</b> (23) oraz autobusy GAiT od Ikarusów i Jelczy po Mercedesy i Neoplany.</div>
+</div>
+</section>
+
+<section id="opowiesc">
+<div class="wrap opow">
+<figure><img src="img/6607-1000.webp" srcset="img/6607-1000.webp 1000w, img/6607-1500.webp 1500w" sizes="(max-width:899px) 100vw, 56vw" width="1500" height="1000" loading="lazy" alt="Konstal 102Na #1105 w deszczu na trasie linii 60"><figcaption><span class="tab">60</span>102Na #1105 na trasie zabytkowej linii</figcaption></figure>
+<div>
+<h2>Za każdym zdjęciem jest historia</h2>
+<blockquote>„Zabytki po raz pierwszy dostały własną linię w sieci ZTM. Trasa 60-ki jest zaprojektowana tak, by łapać jak najwięcej atrakcji turystycznych: od Głównego Miasta, przez Plac Solidarności, ECS i Stocznię, po Zaspę z jej muralami i falowce na Przymorzu.”</blockquote>
+<div class="podpis"><span class="romb"></span>Marcin Czapnik, opis zdjęcia w dziale Konstal 102Na</div>
+<p class="nota">Opisy, tagi linii i numerów taborowych oraz komentarze użytkowników zostają przy każdym zdjęciu, a wyszukiwanie po numerze wozu czy linii działa od razu, także na telefonie.</p>
+</div>
+</div>
+</section>
+
+<section id="autorzy" class="szare">
+<div class="wrap spol">
+<div>
+<h2>Dla autorów zdjęć</h2>
+<p style="margin-top:14px;color:var(--szary)">Galerię tworzą miłośnicy komunikacji z Trójmiasta i nie tylko. Swoje zdjęcia może dodać każdy zarejestrowany użytkownik.</p>
+<ol>
+<li><span class="romb"></span><div><b>Załóż konto</b><br>Rejestracja zajmuje chwilę, wystarczy nazwa użytkownika i adres e-mail.</div></li>
+<li><span class="romb"></span><div><b>Dodaj zdjęcie do kategorii niepublicznej</b><br>Na początek zdjęcia trafiają do kategorii widocznej dla zalogowanych.</div></li>
+<li><span class="romb"></span><div><b>Trafiaj do działów publicznych</b><br>Zdjęcia dobrej jakości przechodzą do kategorii publicznych, z opisem i tagami.</div></li>
+</ol>
+<a class="btn" href="#autorzy"><span class="romb"></span>Zarejestruj się</a>
+</div>
+<div class="shout">
+<h3>Shoutbox <span>rozmowy na bieżąco</span></h3>
+<div class="wpis"><b>marcinc <time>26.07</time></b>Pewnie niejednego zmęczyło długie ładowanie miniaturek, więc skrypt został przebudowany.</div>
+<div class="wpis"><b>Wojciik <time>29.10</time></b>Konstal 114Na #1502 już jest w ruchu. Dziś na 5/05.</div>
+<div class="wpis"><b>JacekTrzeci <time>4.01</time></b>Od poniedziałku obsługę 4 brygad linii 2/4 przejmuje Zajezdnia Nowy Port. W zamian Wrzeszcz „otrzyma” zadania linii 3, 5, 7 i 10.</div>
+</div>
+</div>
+</section>
+
+<section id="serwis">
+<div class="wrap onas">
+<div>
+<h2>O serwisie</h2>
+<p style="margin-top:16px">Tramwaje Gdańskie to kontynuacja witryny o tej samej nazwie, działającej w latach 2003-2006. Serwis założył i prowadzi Marcin Czapnik, absolwent Ekonomii na Uniwersytecie Gdańskim (specjalność Transport i Logistyka), członek Pomorskiego Stowarzyszenia Sympatyków Transportu Miejskiego.</p>
+<p>Zdjęcia, opisy taboru i aktualności powstają razem z użytkownikami, informatorami i autorami zdjęć historycznych.</p>
+<div class="zasl"><b style="color:var(--graf)">Lista zasłużonych:</b> Łukasz Bartnik, Krystian Birr, Krystian Jacobson, Łukasz Kuczewski, Bohdan Turżański, Wojciech Turżański, Mariusz Uziębło, Michał Wojtaszek, Krzysztof Zieliński, Sebastian Zomkowski, Jakub10193 oraz niewymienieni informatorzy i autorzy zdjęć do działu Aktualności.</div>
+</div>
+<form class="form" id="form">
+<h2 style="font-size:clamp(24px,2.4vw,32px)">Napisz do administratora</h2>
+<label>Imię<input name="imie" autocomplete="name" required></label>
+<label>Adres e-mail<input type="email" name="email" autocomplete="email" required></label>
+<label>Wiadomość<textarea name="wiad" required></textarea></label>
+<button class="btn" type="submit"><span class="romb"></span>Wyślij wiadomość</button>
+<p id="finfo" aria-live="polite"></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer class="stopka">
+<div class="wrap">
+<div class="g">
+<div><a class="logo" href="#" aria-label="Tramwaje Gdańskie"><span class="lr"></span><span class="lt">tramwaje<br>gdańskie</span></a><div>Fotogaleria komunikacji miejskiej i kolei.<br>Gdańsk, od 2003 roku.</div></div>
+<div><b>Galeria</b><a href="#nowe">Nowe zdjęcia</a><a href="#dzialy">Działy</a><a href="#tabor">Tabor Gdańska</a><a href="#autorzy">Shoutbox</a></div>
+<div><b>Przydatne</b><a href="http://www.ztm.gda.pl/rozklady" rel="noopener">Rozkład jazdy ZTM</a><a href="http://mapa.ztm.gda.pl" rel="noopener">Mapa online ZTM</a><a href="https://jakdojade.pl/gdansk/trasa/" rel="noopener">jakdojade.pl</a><a href="http://www.mzkzg.pl" rel="noopener">MZKZG</a><a href="http://www.gait.pl" rel="noopener">GAiT</a><a href="http://www.psstm.org.pl" rel="noopener">PSSTM</a></div>
+<div><b>Serwis</b><a href="#serwis">O serwisie</a><a href="#serwis">Kontakt</a><a href="#autorzy">Rejestracja</a><a href="#serwis">Polityka prywatności</a></div>
+</div>
+<div class="d"><span>© 2006-2026 Marcin Czapnik i autorzy zdjęć, grafik i tekstów</span><a class="wylinka-badge" href="https://wylinka.pl/?utm_source=gdanskie.info&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a></div>
+</div>
+</footer>
+<script>
+(function(){
+var b=document.querySelector('.burger'),n=document.getElementById('nav');
+b.addEventListener('click',function(){var o=n.classList.toggle('otw');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('otw');b.setAttribute('aria-expanded','false');document.body.style.overflow=''}});
+document.querySelectorAll('.strzalki button').forEach(function(x){x.addEventListener('click',function(){var t=document.getElementById(x.dataset.tor),c=t.querySelector(':scope>*:not([hidden])');var d=c?c.getBoundingClientRect().width+20:300;t.scrollBy({left:d*x.dataset.k,behavior:'smooth'})})});
+document.querySelectorAll('.tor').forEach(function(t){var dn=false,sx=0,sl=0,mv=0;
+t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dn=true;mv=0;sx=e.clientX;sl=t.scrollLeft});
+addEventListener('pointermove',function(e){if(!dn)return;var d=e.clientX-sx;mv=Math.max(mv,Math.abs(d));if(mv>5)t.classList.add('ciag');t.scrollLeft=sl-d});
+addEventListener('pointerup',function(){if(!dn)return;dn=false;setTimeout(function(){t.classList.remove('ciag')},0)});
+t.addEventListener('dragstart',function(e){e.preventDefault()})});
+var q=document.getElementById('q'),fots=[].slice.call(document.querySelectorAll('#t1 .fot'));
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),ile=0;fots.forEach(function(f){var ok=!v||(f.dataset.s+' '+f.textContent.toLowerCase()).indexOf(v)>-1;f.hidden=!ok;if(ok)ile++});document.getElementById('brak').hidden=ile>0;document.getElementById('t1').scrollLeft=0});
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('finfo').textContent='To podgląd strony, na docelowej wersji wiadomość trafi prosto do administratora.'});
+var sek=[].slice.call(document.querySelectorAll('main section[id]')),ln=[].slice.call(n.querySelectorAll('a:not(.zal)'));
+addEventListener('scroll',function(){var y=scrollY+120,a='';sek.forEach(function(s){if(s.offsetTop<=y)a=s.id});ln.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+a)})},{passive:true});
+})();
+</script>
+</body>
+</html>
